@@ -62,6 +62,7 @@ main {
   background: url(/pixel-cave.webp) center/100% 100% no-repeat;
   isolation: isolate;
   image-rendering: pixelated;
+  cursor: crosshair;
 }
 .scene:before {
   content: "";
@@ -89,6 +90,7 @@ header {
 
 h1,
 h2,
+.speech,
 .glass,
 footer,
 button.row,
@@ -114,7 +116,8 @@ h1 svg {
   filter: drop-shadow(3px 3px #091433);
 }
 .glass,
-dialog {
+dialog,
+.speech {
   --edge: #080e2c;
   background: #101e44;
   border: 3px solid #91c7fa;
@@ -209,6 +212,322 @@ header button:hover {
   color: #a8531a;
 }
 
+.penguin {
+  position: absolute;
+  left: 50%;
+  top: 81%;
+  transform: translate(-50%, -100%);
+  width: clamp(58px, 14cqh, 170px);
+  aspect-ratio: 1;
+  justify-content: center;
+}
+.penguin:after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  width: 84%;
+  height: 11%;
+  bottom: -2%;
+  background: #05113199;
+  box-shadow:
+    -6px 0 #05113199,
+    6px 0 #05113199;
+}
+.sprite,
+.sprite svg {
+  width: 100%;
+  display: block;
+}
+.profile,
+[data-face="back"] .front,
+[data-face="left"] .front,
+[data-face="right"] .front {
+  display: none;
+}
+[data-face="left"] .profile,
+[data-face="right"] .profile {
+  display: block;
+}
+[data-face="left"] svg {
+  transform: scaleX(-1);
+}
+.sprite svg {
+  overflow: visible;
+  filter: drop-shadow(1px 0 #fff) drop-shadow(-1px 0 #fff)
+    drop-shadow(0 -1px #fff);
+}
+.sprite .body {
+  transform-origin: 24px 46px;
+  animation: breathe 3.5s ease-in-out infinite;
+}
+.head {
+  transform-origin: 24px 23px;
+  transition: rotate 0.25s;
+}
+.flipper:first-child {
+  transform-origin: 13px 24px;
+}
+.flipper:last-child {
+  transform-origin: 35px 24px;
+}
+.closed {
+  display: none;
+}
+.eyes {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: blink 4s steps(1) infinite;
+}
+.penguin:not(.walking, .hop, :hover, :focus-visible) .head {
+  animation: nod 18s ease-in-out infinite;
+}
+.penguin:not(.walking, .hop, :hover, :focus-visible) .eyes {
+  animation:
+    blink 4s steps(1) infinite,
+    doze 18s steps(1) infinite;
+}
+.penguin:not(.walking, .hop, :hover, :focus-visible) .closed {
+  display: block;
+  opacity: 0;
+  animation: asleep 18s steps(1) infinite;
+}
+.penguin:not(.walking, .hop):is(:hover, :focus-visible) .flipper:last-child {
+  animation: wave 0.72s ease-in-out infinite alternate;
+}
+.penguin:not(.walking, .hop):is(:hover, :focus-visible) .head {
+  rotate: -7deg;
+}
+[data-face="left"] .flippers,
+[data-face="right"] .flippers {
+  display: none;
+}
+.walking {
+  --stride: 0.62s;
+}
+.walking[data-travel="auto"] {
+  --stride: 0.49s;
+}
+.walking .body {
+  animation: waddle var(--stride) ease-in-out infinite;
+}
+.walking .feet path {
+  animation: stride var(--stride) ease-in-out infinite;
+}
+.walking .feet path + path {
+  animation-delay: calc(var(--stride) / -2);
+}
+.walking .flipper:first-child {
+  rotate: 25deg;
+}
+.walking .flipper:last-child {
+  rotate: -25deg;
+}
+.walking .side-wing {
+  transform-origin: 24px 26px;
+  animation: swing calc(var(--stride) / 2) ease-in-out infinite alternate;
+}
+.hop .sprite {
+  transform-origin: bottom;
+  animation: hop 0.64s ease-in-out both;
+}
+.hop .flipper:first-child {
+  rotate: 78deg;
+}
+.hop .flipper:last-child {
+  rotate: -78deg;
+}
+.hop .eyes {
+  display: none;
+}
+.hop .closed {
+  display: block;
+  transform-origin: 24px 13.5px;
+  scale: 1 -1;
+}
+.hop .speech {
+  animation: lift 0.64s ease-in-out;
+}
+@keyframes lift {
+  45% {
+    translate: 0 -5cqh;
+  }
+}
+@keyframes breathe {
+  50% {
+    scale: 1 0.955;
+  }
+}
+@keyframes nod {
+  0%,
+  14%,
+  30%,
+  70%,
+  96%,
+  100% {
+    rotate: 0deg;
+    translate: 0 0;
+  }
+  18%,
+  25% {
+    rotate: 8deg;
+  }
+  77%,
+  90% {
+    rotate: -6deg;
+    translate: 0 3px;
+  }
+}
+@keyframes asleep {
+  75%,
+  92% {
+    opacity: 1;
+  }
+  93%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes doze {
+  0%,
+  74%,
+  93%,
+  100% {
+    opacity: 1;
+  }
+  75%,
+  92% {
+    opacity: 0;
+  }
+}
+@keyframes wave {
+  from {
+    rotate: -95deg;
+  }
+  to {
+    rotate: -133deg;
+  }
+}
+@keyframes swing {
+  from {
+    rotate: -18deg;
+  }
+  to {
+    rotate: 18deg;
+  }
+}
+@keyframes waddle {
+  0%,
+  50%,
+  100% {
+    rotate: 0deg;
+    translate: 0 0;
+  }
+  25% {
+    rotate: -4deg;
+    translate: 0 -1.4px;
+  }
+  75% {
+    rotate: 4deg;
+    translate: 0 -1.4px;
+  }
+}
+@keyframes stride {
+  25% {
+    translate: -2px -2px;
+  }
+  50% {
+    translate: 0 0;
+  }
+  75% {
+    translate: 1px 0;
+  }
+}
+@keyframes hop {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  12%,
+  88% {
+    scale: 1.1 0.85;
+  }
+  45% {
+    translate: 0 -42%;
+    scale: 0.96 1.05;
+  }
+}
+@keyframes blink {
+  47% {
+    scale: 1 0.2;
+  }
+  50% {
+    scale: 1 1;
+  }
+}
+.hop .sprite:before {
+  content: "";
+  position: absolute;
+  left: 84%;
+  top: 1%;
+  width: 24%;
+  height: 22%;
+  background: #ff5165;
+  clip-path: polygon(
+    0 16%,
+    15% 16%,
+    15% 0,
+    42% 0,
+    42% 16%,
+    58% 16%,
+    58% 0,
+    85% 0,
+    85% 16%,
+    100% 16%,
+    100% 50%,
+    50% 100%,
+    0 50%
+  );
+}
+.speech {
+  position: absolute;
+  bottom: 115%;
+  width: max-content;
+  max-width: min(88vw, 23cqw);
+  text-align: center;
+  background: #fff3cf;
+  color: #101535;
+  border-color: #fff3cf;
+  box-shadow:
+    0 4px #111630,
+    0 -4px #111630,
+    4px 0 #111630,
+    -4px 0 #111630,
+    inset 0 -4px #f6d699;
+  padding: 9px 14px 12px;
+  font-size: clamp(18px, 2.55cqh, 28px);
+  pointer-events: none;
+}
+.speech:after {
+  position: absolute;
+  content: "";
+  top: 100%;
+  left: 45%;
+  background: #fff3cf;
+  width: 20px;
+  height: 14px;
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    100% 33%,
+    75% 33%,
+    75% 66%,
+    50% 66%,
+    50% 100%,
+    25% 100%,
+    25% 33%,
+    0 33%
+  );
+}
 footer {
   bottom: 2.8%;
   text-shadow:
@@ -353,6 +672,12 @@ a:hover strong,
   }
 }
 @media (max-height: 550px) {
+  .penguin {
+    width: 16vh;
+  }
+  .speech {
+    font-size: 20px;
+  }
   header {
     padding: 8px 16px;
   }
@@ -388,6 +713,10 @@ a:hover strong,
   footer {
     font-size: 15px;
   }
+  .speech {
+    font-size: 16px;
+    padding: 4px 7px 7px;
+  }
 }
 @media (pointer: coarse) {
   footer span:first-child {
@@ -396,6 +725,14 @@ a:hover strong,
   footer span + span {
     display: flex;
   }
+}
+.speech.prompt {
+  pointer-events: auto;
+  font-size: clamp(16px, 2.35cqh, 30px);
+  padding: 6px 9px 9px;
+}
+.speech.prompt:hover {
+  color: #b53720;
 }
 .contact {
   left: min(93%, 100% - 76px) !important;

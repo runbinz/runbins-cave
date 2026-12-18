@@ -1,5 +1,5 @@
 "use client";
-import { useState, useRef, useEffect } from "react";
+import { useCallback, useState, useRef, useEffect } from "react";
 import {
   Menu,
   X,
@@ -12,7 +12,7 @@ import {
   MountainSnow,
   ChevronRight,
 } from "lucide-react";
-
+import Penguin, { type Walker } from "../components/Penguin";
 
 const sections = [
   {
@@ -51,6 +51,12 @@ const sections = [
     width: 10,
     height: 22,
   },
+] as const;
+const stops = [
+  { id: "about", title: "about me", x: 27, y: 71 },
+  { id: "projects", title: "projects", x: 14, y: 80 },
+  { id: "experience", title: "experience", x: 78, y: 70 },
+  { id: "contact", title: "contact", x: 90, y: 80 },
 ] as const;
 type Section = (typeof sections)[number]["id"];
 const projects = [
@@ -153,6 +159,8 @@ function Panel({ id }: { id: Section }) {
 
 export default function Home() {
   const [panel, open] = useState<Section | "menu" | null>(null);
+  const controller = useRef<Walker | null>(null);
+  const visit = useCallback((s: { id: string }) => open(s.id as Section), []);
   const room = useRef<HTMLDivElement>(null);
   const dialog = useRef<HTMLDialogElement>(null);
   const selected = sections.find((s) => s.id === panel);
@@ -188,7 +196,16 @@ export default function Home() {
         </button>
       </header>
       <div className="viewport" ref={room}>
-        <div className="scene">
+        <div
+          className="scene"
+          onClick={(e) => {
+            const r = e.currentTarget.getBoundingClientRect();
+            controller.current?.go({
+              x: ((e.clientX - r.left) / r.width) * 100,
+              y: ((e.clientY - r.top) / r.height) * 100,
+            });
+          }}
+        >
           <div className="snow" aria-hidden="true">
             {Array.from({ length: 55 }, (_, i) => (
               <i
@@ -206,7 +223,13 @@ export default function Home() {
               key={id}
               className={"spot " + id}
               style={{ left: x + "%", top: y + "%" }}
-              onClick={() => open(id)}
+              onClick={(e) => {
+                e.stopPropagation();
+                const stop = stops.find((item) => item.id === id)!;
+                if (controller.current)
+                  controller.current.go(stop, () => open(id));
+                else open(id);
+              }}
             >
               <span
                 className="target"
@@ -219,15 +242,21 @@ export default function Home() {
               <span className="marker" />
             </button>
           ))}
+          <Penguin
+            controller={controller}
+            paused={!!panel}
+            stops={stops}
+            visit={visit}
+          />
         </div>
       </div>
       <footer>
         <span>
-          click an object to explore
+          <kbd>WASD</kbd> move <kbd>space</kbd> hop <kbd>E</kbd> interact
         </span>
         <span>
           <MoveHorizontal />
-          swipe to explore
+          swipe to explore · tap to move
         </span>
       </footer>
       <dialog
