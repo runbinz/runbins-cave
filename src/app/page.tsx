@@ -13,6 +13,7 @@ import {
   ChevronRight,
 } from "lucide-react";
 import Penguin, { type Walker } from "../components/Penguin";
+import Music from "../components/Music";
 
 const sections = [
   {
@@ -190,6 +191,7 @@ export default function Home() {
           <MountainSnow strokeWidth={1.65} />
           runbin&apos;s cave
         </h1>
+        <Music />
         <button className="glass" onClick={() => open("menu")}>
           <Menu />
           menu
