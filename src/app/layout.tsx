@@ -1,25 +1,18 @@
-import "../styles/globals.css"; 
-import { ReactNode } from "react";
-import Layout from "../components/Layout";
-
-import MouseFollower from "../components/MouseFollower";
+import "../styles/globals.css";
+import "@fontsource/nunito/latin-700.css";
+import "@fontsource/nunito/latin-800.css";
+import type { ReactNode } from "react";
 
 export const metadata = {
-  title: "runbin's cave",
-  description: "runbin's cave",
+  title: "Runbin’s Cave · Runbin Zhou",
+  description:
+    "Explore Runbin Zhou’s projects, experience and life as a computer science student at Boston University.",
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en">
-      <head>
-        <link rel="icon" href="/favicon.ico" />
-      </head>
-      <body>
-        <MouseFollower/ >
-        <Layout>{children}</Layout>
-      </body>
+      <body>{children}</body>
     </html>
   );
 }
-
